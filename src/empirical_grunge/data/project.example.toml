@@ -1,0 +1,31 @@
+# Settings for this project only. They override empirical-grunge.toml.
+# Allowed sections: [project], [study], [data], [plots], [review], [format], [check], [models], [llm], [prompts]
+# Providers and API keys stay global (empirical-grunge.toml, .env).
+#
+# Your material:
+#   idea.md               research question, design, hypotheses, measures, method
+#   experimental_log.md   results of your analyses: tests, effect sizes, tables (the ground truth for numbers)
+#   data/                 data files (csv, tsv, xlsx, json) and further notes (codebook.md ...)
+#   literature/           BibTeX files; only their entries may be cited
+#   template/             optional: template.tex, guidelines.md (page limit, venue rules), style_guide.md (plots)
+
+[project]
+# Short description; appears in the JSON output.
+description = ""
+
+[study]
+# Research question; shown in the view. The models read idea.md.
+research_question = ""
+# language = "German"
+# venue = "Zeitschrift für Hochschulentwicklung (ZFHE)"
+
+[plots]
+# max_figures = 6
+# critic_rounds = 2
+
+[review]
+# rounds = 2
+
+[models]
+# Models for this project only, e.g.:
+# write = "openai:gpt-5.6-sol"

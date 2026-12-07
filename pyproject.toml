@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "empirical-grunge"
+version = "0.1.0"
+description = "LLM agents (after PaperOrchestra) that interpret empirical data: outline, figures, paper, review, number check"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Alexander Rachmann" }]
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "matplotlib>=3.7",  # the generated plotting code runs with it
+    "openpyxl>=3.1",    # Excel data files
+    "pypdf>=4.0",       # page count of the compiled paper
+    "bibtexparser>=1.4,<2",
+    "httpx>=0.27",
+    "jsonschema>=4.20",
+    "python-dotenv>=1.0",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+empirical-grunge = "empirical_grunge.cli:main"
+egr = "empirical_grunge.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/empirical_grunge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

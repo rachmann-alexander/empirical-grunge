@@ -1,0 +1,10 @@
+empirical-grunge
+
+The prompts in src/empirical_grunge/data/prompts.toml are adapted from PaperOrchestra
+(https://github.com/google-research/paper-orchestra), Copyright 2026 Google LLC,
+licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+Changes are marked "[egr]" in the prompts and listed in README.md (section "Prompts").
+
+The page layout of report.html (src/empirical_grunge/book.py) follows the static book webpage
+template by leo-aa88 (https://github.com/leo-aa88/static-book-webpage-template, MIT), as in
+synthesis-grunge.

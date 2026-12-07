@@ -1,0 +1,141 @@
+# empirical-grunge: global configuration (applies to all projects)
+# Create a copy:  egr init   (writes empirical-grunge.toml and .env.example)
+# Precedence (later wins):
+#   1. built-in defaults
+#   2. empirical-grunge.toml in the working directory or --config FILE
+#   3. projects/<name>/project.toml
+#   4. environment variables EG_MODEL_<ROLE>, e.g. EG_MODEL_WRITE=openai:gpt-5.6-sol
+#   5. command line: --model role=provider:model
+# API keys live in .env, never in this file.
+
+# Defaults for all projects; research question and venue usually go into project.toml.
+[study]
+# Language of the paper (and of the captions). German numbers (3,5) are recognised by the number check.
+language = "English"
+# Target venue; replaces PaperOrchestra's "top-tier conference (e.g., NeurIPS, ICML, CVPR, ICLR)".
+venue = "a peer-reviewed journal or conference in the field of the study"
+
+[data]
+# Data files with at most this many rows go to the models in full (as CSV); larger ones as profile only.
+max_rows_inline = 60
+# Categorical columns with 2..max_levels levels get group statistics of every numeric column.
+max_levels = 10
+# The data profile is cut beyond this many characters in the prompts.
+max_profile_chars = 60000
+# Read every sheet of an Excel file.
+sheets = true
+
+[plots]
+enabled = true
+max_figures = 6
+# Rounds of critic and redrawing per figure (PaperOrchestra: max_critic_rounds = 3).
+critic_rounds = 2
+# The critic and the caption model see the rendered figure. The model must accept images;
+# test with: egr ping --images. If it fails, the critic answers without the image.
+critic_image = true
+# Seconds for the generated plotting code.
+timeout = 120
+dpi = 200
+
+[review]
+enabled = true
+# Refinement iterations; a revision is kept only if the reviewer score does not drop.
+rounds = 2
+# Reviews per version; their scores are averaged.
+reviewers = 1
+
+[format]
+enabled = true
+rounds = 1
+# Compile with latexmk/pdflatex/lualatex if installed; the format agent sees errors and page count.
+compile = true
+
+[check]
+# Numbers without decimals below this value are not checked ("two groups", "Section 3").
+ignore_integers_below = 10
+# Integers from 1900 to 2100 are taken as years and not checked.
+ignore_years = true
+
+[run]
+# Folder with the projects (egr new <name> creates them there).
+projects_dir = "projects"
+workers = 4
+# Store LLM answers per project in <project>/.cache.
+cache = true
+
+[llm]
+temperature = 0.0
+# Writing and refinement return the whole LaTeX paper in one answer.
+max_tokens = 32000
+timeout = 900
+
+# Model per role, form "provider:model".
+# Roles: default, outline, plot_plan, plot_style, plot_code, plot_critic, caption, write, review, revise, format, fallback
+# Roles without an entry use "default". Check with: egr ping   (egr ping --images for the critic)
+[models]
+default = "ide3:Qwen/Qwen3.8-27B"
+# Steps in when a model fails (error or no usable answer).
+fallback = "ide3:zai-org/GLM-5.3"
+# Strong model for the plan of the paper.
+outline = "ide3:ultrabrain"
+# Writes the paper.
+write = "ide3:ultrabrain"
+# Reviewer: best a different, strong model, so that the paper is not judged by its own author.
+review = "kiconnect:ChatGPT"
+# Small model for the captions.
+caption = "ide3:smallbrain"
+# plot_plan = "ide3:Qwen/Qwen3.8-27B"
+# plot_style = "ide3:smallbrain"
+# plot_code = "ide3:Qwen/Qwen3.8-27B"
+# The critic should see images (vision model).
+# plot_critic = "ide3:Qwen/Qwen3.8-27B"
+# revise = "ide3:ultrabrain"
+# format = "ide3:Qwen/Qwen3.8-27B"
+#
+# Mixing vendors:
+# default  = "anthropic:claude-opus-5-5"
+# fallback = "openai:gpt-5.6-sol"
+
+# ---------------------------------------------------------------------------
+# Providers. Built in: anthropic (claude), openai, xai (grok), gemini (google),
+# ollama (local). Own providers for a second key of the same vendor or any
+# OpenAI-compatible endpoint (OpenRouter, vLLM, Ollama ...).
+# ---------------------------------------------------------------------------
+
+[providers.kiconnect]
+# KI:Connect.NRW (OpenAI-compatible); key in .env as KICONNECT_API_KEY.
+# Models (use as "kiconnect:<model id>" in [models]):
+#   ChatGPT:          kiconnect:ChatGPT
+#   Mistral Instruct: kiconnect:Mistral-Instruct
+# List them with: egr available kiconnect
+type = "openai_compatible"
+base_url = "https://chat.kiconnect.nrw/api/v1"
+api_key_env = "KICONNECT_API_KEY"
+# KI:Connect allows only a few parallel requests (HTTP 429 otherwise).
+max_concurrent = 2
+
+[providers.ide3]
+type = "openai_compatible"
+base_url = "https://ai.ide3.de/api"
+api_key_env = "IDE3_API_KEY"
+# merged into every request; here: switch off the thinking of the models
+extra_body = { chat_template_kwargs = { enable_thinking = false } }
+
+# Thinking off for GLM: ide3 ignores enable_thinking, "thinking", "think" and /nothink;
+# only reasoning_effort = "low" works (tested 2026-12-04 with synthesis-grunge's probe_thinking.py).
+[providers.ide3.model_extra_body."zai-org/GLM-5.3"]
+reasoning_effort = "low"
+
+[providers.ide3.model_extra_body."ultrabrain"]
+reasoning_effort = "low"
+
+# Second Anthropic account:
+# [providers.anthropic2]
+# type = "anthropic"
+# api_key_env = "ANTHROPIC_API_KEY_2"
+
+# OpenRouter, one key for many vendors:
+# [providers.openrouter]
+# type = "openai_compatible"
+# base_url = "https://openrouter.ai/api/v1"
+# api_key_env = "OPENROUTER_API_KEY"

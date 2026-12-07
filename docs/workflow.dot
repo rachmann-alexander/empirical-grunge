@@ -1,0 +1,40 @@
+// empirical-grunge: workflow of a build. Render:
+//   dot -Tsvg docs/workflow.dot -o docs/workflow.svg && cp docs/workflow.svg src/empirical_grunge/data/workflow.svg
+digraph workflow {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.4, bgcolor="transparent"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#ffffff", color="#555555"];
+  edge  [color="#555555", arrowsize=0.7, fontname="Helvetica"];
+
+  subgraph cluster_you {
+    label="You (project folder)"; style="rounded,filled"; fillcolor="#f6f3e4"; color="#c9b458";
+    idea [label="idea.md\nquestion, design, method"];
+    log  [label="experimental_log.md\nyour results (ground truth)"];
+    data [label="data/\ncsv, tsv, xlsx, json, notes"];
+    lit  [label="literature/*.bib\ncitable references"];
+    tpl  [label="template/ (optional)\ntemplate.tex, guidelines.md"];
+  }
+
+  profile [label="1 Data profile (program, egr profile)\nD01, D02 …: types, M, SD, frequencies, group statistics", fillcolor="#e8f0ea"];
+  outline [label="2 Outline agent (outline)\nplotting plan + section plan", fillcolor="#cfe0f3"];
+  subgraph cluster_fig {
+    label="3 Figures, per figure (PaperBanana)"; style="rounded,filled"; fillcolor="#eef4fb"; color="#7ea6d6";
+    plan  [label="planner\n(plot_plan)"]; style_ [label="stylist\n(plot_style)"];
+    code  [label="code (plot_code)\nrun by the program"]; critic [label="critic sees image\n(plot_critic)"];
+    caption [label="caption\n(caption)"];
+    plan -> style_ -> code -> critic; critic -> code [label=" changes", fontsize=9]; critic -> caption;
+  }
+  write   [label="4 Section writing agent (write)\npaper_v0.tex", fillcolor="#cfe0f3"];
+  check   [label="5 Number check (program)\nevery number vs. log, idea, profile, data", fillcolor="#e8f0ea"];
+  review  [label="6 AgentReview (review)\nscores, weaknesses, questions", fillcolor="#cfe0f3"];
+  revise  [label="refinement agent (revise)\nkept only if the score does not drop", fillcolor="#cfe0f3"];
+  format  [label="7 Format agent (format)\ncompile, fix errors; kept only if it compiles", fillcolor="#cfe0f3"];
+  out     [label="runs/<date_time>/\npaper.tex, paper.pdf, figures/, report.json, report.html", fillcolor="#f6c343"];
+
+  data -> profile;
+  {idea log lit tpl} -> outline [style=dashed];
+  profile -> outline -> plan;
+  caption -> write; outline -> write;
+  write -> check -> review -> revise;
+  revise -> check [label=" rounds", fontsize=9];
+  review -> format; format -> out;
+}
