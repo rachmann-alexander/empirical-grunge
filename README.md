@@ -83,6 +83,17 @@ uv run egr build my-study          # new run in projects/my-study/runs/<date_tim
 uv run egr show my-study --open    # HTML view of the latest run
 ```
 
+## Example project
+
+`examples/temperatur-anwesenheit/` is a technical test project in German with random data: 121 lecture days with
+daily maximum temperature and number of students entering the faculty, the analyses in `experimental_log.md`, three
+invented interviews and a codebook in `data/`, fictitious BibTeX entries. Copy it into `projects/` and build it:
+
+```bash
+cp -r examples/temperatur-anwesenheit projects/
+uv run egr build temperatur-anwesenheit
+```
+
 ## Projects
 
 On top of a project lies only what you edit or act on; what the program writes lies below.

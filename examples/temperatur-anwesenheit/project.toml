@@ -1,0 +1,16 @@
+# Technisches Testprojekt mit zufällig erzeugten Daten und erfundenen Interviews.
+
+[project]
+description = "Testprojekt: Außentemperatur und Anwesenheit von Studierenden an der Fakultät (Zufallsdaten, 3 erfundene Interviews)"
+
+[study]
+research_question = "Wie wirkt sich die Außentemperatur auf die Zahl der Studierenden an der Fakultät aus?"
+language = "German"
+venue = "Zeitschrift für Hochschulentwicklung (ZFHE)"
+
+[plots]
+max_figures = 3
+critic_rounds = 1
+
+[review]
+rounds = 1
